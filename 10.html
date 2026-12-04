@@ -20,15 +20,32 @@
 .abaqat-content .abaqat-label { margin:1.1em 0 .35em; line-height:1.8; }
 .abaqat-content .abaqat-arabic { direction:rtl; text-align:right; unicode-bidi:plaintext; font-size:1.18em; line-height:2.15; margin:.35em 0 1.15em; overflow-wrap:anywhere; word-break:normal; }
 .abaqat-content p { max-width:100%; }
-#main .inner .table-wrap { width:100%; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
-#main .inner .table-wrap table { min-width:620px; width:100%; }
+#main .inner .table-wrap { width:100%; max-width:100%; margin:1.5em 0; }
+#main .inner .table-wrap table { width:100%; table-layout:fixed; }
+#main .inner .table-wrap th, #main .inner .table-wrap td { overflow-wrap:anywhere; word-break:normal; vertical-align:top; }
+#main .inner .table-wrap td:nth-child(1) { width:8%; }
+#main .inner .table-wrap td:nth-child(2) { width:30%; }
+#main .inner .table-wrap td:nth-child(3) { width:16%; }
+#main .inner .table-wrap td:nth-child(4) { width:46%; }
+#main .inner .table-wrap a { overflow-wrap:anywhere; }
 @media screen and (max-width:736px) {
   .abaqat-content { margin-bottom:2em; }
   .abaqat-content .abaqat-title { font-size:1.45em; }
   .abaqat-content .abaqat-heading { font-size:1.2em; margin-top:1.6em; }
   .abaqat-content .abaqat-text { font-size:.98em; line-height:1.85; }
   .abaqat-content .abaqat-arabic { font-size:1.08em; line-height:2; }
-  #main .inner .table-wrap table { min-width:580px; }
+  #main .inner .table-wrap { overflow:visible; }
+  #main .inner .table-wrap table,
+  #main .inner .table-wrap tbody,
+  #main .inner .table-wrap tr,
+  #main .inner .table-wrap td { display:block; width:100% !important; }
+  #main .inner .table-wrap table { table-layout:auto; }
+  #main .inner .table-wrap tr:first-child { display:none; }
+  #main .inner .table-wrap tr { margin:0 0 1em; padding:.65em .85em; border:1px solid rgba(144,144,144,.35); border-radius:.35em; background:rgba(144,144,144,.04); }
+  #main .inner .table-wrap td { display:grid; grid-template-columns:minmax(7.5em, 38%) minmax(0, 1fr); gap:.65em; padding:.45em 0; border:0; border-bottom:1px solid rgba(144,144,144,.18); text-align:left; }
+  #main .inner .table-wrap td:last-child { border-bottom:0; }
+  #main .inner .table-wrap td::before { content:attr(data-label); font-weight:700; }
+  #main .inner .table-wrap td a { overflow-wrap:anywhere; }
 }
 </style>
 
@@ -66,7 +83,7 @@
 									<!-- Abaqat ul Anwar Hindi summary: inserted content -->
 <div id="abaqat-summary" class="abaqat-content">
 <h2 class="abaqat-title">अबक़ातुल अनवार की तरतीब</h2>
-<p class="abaqat-text" lang="hi">तुहफ़ा-ए-इसना अशरी के सातवें बाब में, जहाँ शाह अब्दुल अज़ीज़ ने शिया अक़ीदा-ए-इमामत पर तनक़ीद की है, उन्होंने यह दावा किया है कि शियों का दावा सिर्फ़ क़ुरआन की छह आयतों और पैग़म्बर (स.अ.व.) की बारह हदीसों पर मबनी है। इसी के जवाब में सय्यद हामिद हुसैन ने अपनी किताब दो हिस्सों में लिखी:</p>
+<p class="abaqat-text" lang="hi">तहफ़ा-ए-इसना अशरी के सातवें बाब में, जहाँ शाह अब्दुल अज़ीज़ ने शिया अक़ीदा-ए-इमामत पर तनक़ीद की है, उन्होंने यह दावा किया है कि शियों का दावा सिर्फ़ क़ुरआन की छह आयतों और पैग़म्बर (स.अ.व.) की बारह हदीसों पर मबनी है। इसी के जवाब में सय्यद हामिद हुसैन ने अपनी किताब दो हिस्सों में लिखी:</p>
 <p class="abaqat-text" lang="hi"><strong>I — पहला हिस्सा:</strong> इमामत की क़ुरआनी बुनियाद के बारे में। (यह अभी तक शाया नहीं हुआ है।)</p>
 <p class="abaqat-text" lang="hi"><strong>II — दूसरा हिस्सा:</strong> पैग़म्बर (स.अ.व.) की हदीसों में इमामत की बुनियाद के बारे में।</p>
 <p class="abaqat-text" lang="hi">दूसरा हिस्सा 12 हिस्सों पर मुश्तमिल है। इनमें से हर एक हिस्सा पैग़म्बर (स.अ.व.) की उन बारह हदीसों में से किसी एक की सनद और मआनी से मुताल्लिक़ है, जो अली इब्ने अबी तालिब (अ.स.) या अहलेबैत (अ.स.) के बारे में हैं और जिन्हें शाह अब्दुल अज़ीज़ ने अक़ीदा-ए-इमामत की दलील मानने से इनकार किया था।</p>
@@ -169,16 +186,16 @@
 <td><strong>No. of Pages</strong></td>
 <td><strong>Summarizer</strong></td>
 </tr>
-<tr><td><strong>1.</strong></td><td><strong><a href="uploads/hadith-manzilat-Hindi (1).pdf">Hadith Manzelat</a></strong></td><td><strong>71</strong></td><td><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
-<tr><td><strong>2.</strong></td><td><strong><a href="hadith-ghadir-Hindi.pdf">Hadith Ghadeer</a></strong></td><td><strong>61</strong></td><td><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
-<tr><td><strong>3.</strong></td><td><strong><a href="hadith-tayr-urdu-devanagari.pdf">Hadith Tayr</a></strong></td><td><strong>46</strong></td><td><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
-<tr><td><strong>4.</strong></td><td><strong><a href="hadith-madineh-Hindi.pdf">Hadith Madinatul-Ilm</a></strong></td><td><strong>33</strong></td><td><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
-<tr><td><strong>5.</strong></td><td><strong><a href="uploads/hadith-velayat-hindi.pdf">Hadith Wilayah</a></strong></td><td><strong>42</strong></td><td><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
-<tr><td><strong>6.</strong></td><td><strong><a href="uploads/hadith-tashbeh-urdu-devanagari.pdf">Hadith Tashbih</a></strong></td><td><strong>56</strong></td><td><strong>Morteza Naderi</strong></td></tr>
-<tr><td><strong>7.</strong></td><td><strong><a href="uploads/hadith-noor-hindi.pdf">Hadith Noor</a></strong></td><td><strong>60</strong></td><td><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
-<tr><td><strong>8.</strong></td><td><strong><a href="uploads/hadith-safineh-hindi.pdf">Hadith Safinah</a></strong></td><td><strong>37</strong></td><td><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
-<tr><td><strong>9.</strong></td><td><strong><a href="ayat-wilayat-hindi.pdf">Hadith Ayah Wilayah</a></strong></td><td><strong>51</strong></td><td><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
-<tr><td><strong>10.</strong></td><td><strong><a href="uploads/hadith-saqalein-hindi.pdf">Hadith Saqalain</a></strong></td><td><strong>56</strong></td><td><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
+<tr><td data-label="No."><strong>1.</strong></td><td data-label="Name of the Hadith"><strong><a href="uploads/hadith-manzilat-Hindi (1).pdf">Hadith Manzelat</a></strong></td><td data-label="No. of Pages"><strong>71</strong></td><td data-label="Summarizer"><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
+<tr><td data-label="No."><strong>2.</strong></td><td data-label="Name of the Hadith"><strong><a href="hadith-ghadir-Hindi.pdf">Hadith Ghadeer</a></strong></td><td data-label="No. of Pages"><strong>61</strong></td><td data-label="Summarizer"><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
+<tr><td data-label="No."><strong>3.</strong></td><td data-label="Name of the Hadith"><strong><a href="hadith-tayr-urdu-devanagari.pdf">Hadith Tayr</a></strong></td><td data-label="No. of Pages"><strong>46</strong></td><td data-label="Summarizer"><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
+<tr><td data-label="No."><strong>4.</strong></td><td data-label="Name of the Hadith"><strong><a href="hadith-madineh-Hindi.pdf">Hadith Madinatul-Ilm</a></strong></td><td data-label="No. of Pages"><strong>33</strong></td><td data-label="Summarizer"><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
+<tr><td data-label="No."><strong>5.</strong></td><td data-label="Name of the Hadith"><strong><a href="uploads/hadith-velayat-hindi.pdf">Hadith Wilayah</a></strong></td><td data-label="No. of Pages"><strong>42</strong></td><td data-label="Summarizer"><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
+<tr><td data-label="No."><strong>6.</strong></td><td data-label="Name of the Hadith"><strong><a href="uploads/hadith-tashbeh-urdu-devanagari.pdf">Hadith Tashbih</a></strong></td><td data-label="No. of Pages"><strong>56</strong></td><td data-label="Summarizer"><strong>Morteza Naderi</strong></td></tr>
+<tr><td data-label="No."><strong>7.</strong></td><td data-label="Name of the Hadith"><strong><a href="uploads/hadith-noor-hindi.pdf">Hadith Noor</a></strong></td><td data-label="No. of Pages"><strong>60</strong></td><td data-label="Summarizer"><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
+<tr><td data-label="No."><strong>8.</strong></td><td data-label="Name of the Hadith"><strong><a href="uploads/hadith-safineh-hindi.pdf">Hadith Safinah</a></strong></td><td data-label="No. of Pages"><strong>37</strong></td><td data-label="Summarizer"><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
+<tr><td data-label="No."><strong>9.</strong></td><td data-label="Name of the Hadith"><strong><a href="ayat-wilayat-hindi.pdf">Hadith Ayah Wilayah</a></strong></td><td data-label="No. of Pages"><strong>51</strong></td><td data-label="Summarizer"><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
+<tr><td data-label="No."><strong>10.</strong></td><td data-label="Name of the Hadith"><strong><a href="uploads/hadith-saqalein-hindi.pdf">Hadith Saqalain</a></strong></td><td data-label="No. of Pages"><strong>56</strong></td><td data-label="Summarizer"><strong>Somayeh Khalili Ashtiyani</strong></td></tr>
 </tbody>
 </table></div>
 
